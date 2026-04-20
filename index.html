@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOKS - Step Into Style</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff4500; /* Nike Orange */
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --light-gray: #f4f4f4;
+            --dark-bg: #111111;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 1. HEADER & NAVBAR */
+        .header-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .top-bar {
+            background-color: var(--dark-bg);
+            color: #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 5%;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .top-bar-contact i {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+
+        .top-bar-contact span {
+            margin-right: 20px;
+        }
+
+        .top-bar-socials a {
+            margin-left: 15px;
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .top-bar-socials a:hover {
+            color: var(--primary);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            height: calc(100vh - 125px);
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550246140-5119ae4790b8?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            color: #fff;
+            animation: fadeInUP 1s ease forwards;
+        }
+
+        @keyframes fadeInUP {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #ddd;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 16px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: var(--primary);
+        }
+
+        /* 3. PRODUCTS SECTION */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card::after {
+            content: 'VIEW DETAILS';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background-color: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 4px;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-image-container {
+            height: 320px;
+            width: 100%;
+            overflow: hidden;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image-container img {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        .product-info {
+            padding: 25px 20px;
+            background-color: #fff;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* 4. GALLERY SECTION */
+        .gallery-section {
+            background-color: var(--dark-bg);
+            color: #fff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 300px;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+
+        .gallery-overlay h3 {
+            transform: translateY(20px);
+            transition: var(--transition);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay h3 {
+            transform: translateY(0);
+        }
+
+        /* Gallery Layout Structure */
+        .item-1 { grid-column: span 2; grid-row: span 2; }
+        .item-2 { grid-column: span 2; grid-row: span 1; }
+        .item-3 { grid-column: span 1; grid-row: span 1; }
+        .item-4 { grid-column: span 1; grid-row: span 1; }
+        .item-5 { grid-column: span 4; grid-row: span 1; } /* Wide Banner Style */
+
+        /* 5. FOOTER */
+        .footer {
+            background-color: #050505;
+            color: #fff;
+            padding: 80px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 350px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-socials a {
+            width: 45px;
+            height: 45px;
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media screen and (max-width: 1024px) {
+            .hero h1 { font-size: 4rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .item-1, .item-2, .item-3, .item-4 { grid-column: span 1; grid-row: span 1; }
+            .item-5 { grid-column: span 2; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media screen and (max-width: 768px) {
+            .top-bar { display: none; } /* Hide top-bar on mobile for cleaner look */
+            
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px 5%;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .hero { height: 80vh; text-align: center; }
+            .hero-content { margin: 0 auto; }
+            .hero h1 { font-size: 3rem; }
+            
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-auto-rows: 250px; }
+        }
+
+        @media screen and (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2.2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            
+            .gallery-grid { grid-template-columns: 1fr; }
+            .item-1, .item-2, .item-3, .item-4, .item-5 { grid-column: span 1; }
+            
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-desc { margin: 0 auto 25px auto; }
+            .footer-socials { justify-content: center; }
+            .contact-info li { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER & NAVBAR -->
+    <header class="header-wrapper">
+        <div class="top-bar">
+            <div class="top-bar-contact">
+                <span><i class="fas fa-envelope"></i> hello@shoks.store</span>
+                <span><i class="fas fa-phone"></i> +1 800 234 5678</span>
+            </div>
+            <div class="top-bar-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="#" class="logo">SHOK<span>S</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-subtitle">The Collaboration</span>
+            <h1>Step Into Style</h1>
+            <p>Experience the ultimate fusion of comfort, durability, and streetwear heritage. Engineered for dominance on and off the court.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- 3. PRODUCTS SECTION -->
+    <section class="section-padding" id="products">
+        <div class="section-header">
+            <h2 class="section-title">Latest <span>Drops</span></h2>
+        </div>
+        
+        <div class="products-grid">
+            
+            <!-- Product 1 (Ref: Red/White/Black Jordan) -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1974&auto=format&fit=crop" alt="Air Jordan Retro">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Air Jordan High</h3>
+                    <p class="product-price">$190.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 (Ref: Orange AF1) -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop" alt="Nike Airforce Court Heritage">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Airforce Court</h3>
+                    <p class="product-price">$135.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 (Ref: Blue/Yellow Cleats/Turf style or SNEAKER SPORTS) -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg" alt="Nike Dynamic Fit">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Sneaker Sports Blue</h3>
+                    <p class="product-price">$120.00</p>
+                </div>
+            </div>
+
+            <!-- Product 4 (Ref: Black Shox TL Just Do It) -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg" alt="Nike Shox TL Metallic">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Shox TL Metallic</h3>
+                    <p class="product-price">$170.00</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 4. GALLERY SECTION -->
+    <section class="section-padding gallery-section" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title">Visual <span>Story</span></h2>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Emulating the posters from the attached image -->
+            
+            <div class="gallery-item item-1">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop" alt="Nike Airforce Orange Poster">
+                <div class="gallery-overlay">
+                    <h3>Court Heritage</h3>
+                </div>
+            </div>
+            
+            <div class="gallery-item item-2">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1974&auto=format&fit=crop" alt="Air Jordan Poster">
+                <div class="gallery-overlay">
+                    <h3>Bold By Ibrahim</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item item-3">
+                <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg" alt="Sneaker Sports Poster">
+                <div class="gallery-overlay">
+                    <h3>New Arrivals</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item item-4">
+                <img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg" alt="Nike Dynamic Fit Poster">
+                <div class="gallery-overlay">
+                    <h3>Dynamic Fit</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item item-5">
+                <img src="https://images.unsplash.com/photo-1550246140-5119ae4790b8?q=80&w=2070&auto=format&fit=crop" alt="Nike x Stussy Collaboration Poster">
+                <div class="gallery-overlay">
+                    <h3>The Collaboration</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            
+            <div class="footer-col">
+                <a href="#" class="footer-logo">SHOK<span>S</span></a>
+                <p class="footer-desc">Your ultimate destination for premium sneaker culture. Step into greatness with our exclusive collections.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">New Arrivals</a></li>
+                    <li><a href="#products">Men's Shoes</a></li>
+                    <li><a href="#products">Women's Shoes</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-title">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Order Status</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Sneaker Avenue, NY 10012, USA</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 800 234 5678</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>contact@shoks.store</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 SHOKS Store. All Rights Reserved. Crafted for Sneakerheads.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
